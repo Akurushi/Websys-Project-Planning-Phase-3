@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Senior Citizens Hub – Login</title>
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+    }
+
+    /* ── PAGE LAYOUT: two equal columns filling the screen ── */
+    .page {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+
+    /* ════════════════════════════════════════════════
+       LEFT SIDE  –  image placeholder + logo
+    ════════════════════════════════════════════════ */
+    .left {
+      background-color: #e0e0e0;   /* placeholder color – replace with an image later */
+      display: flex;
+      flex-direction: column;
+      padding: 32px;
+    }
+
+    /* Logo sits at the top of the left panel */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #000;
+    }
+
+    .logo-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #aaa;   /* placeholder – swap for real logo image */
+    }
+
+    .logo-name {
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    /* Large image placeholder fills the rest of the left panel */
+    .image-placeholder {
+      flex: 1;
+      margin-top: 24px;
+      background-color: #c8c8c8;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+
+    /* ════════════════════════════════════════════════
+       RIGHT SIDE  –  back button + login form
+    ════════════════════════════════════════════════ */
+    .right {
+      display: flex;
+      flex-direction: column;
+      padding: 32px;
+    }
+
+    /* Back button sits at the top-right of this panel */
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 48px;
+    }
+
+    .back-btn {
+      font-size: 0.9rem;
+      text-decoration: none;
+      color: #000;
+      border: 1px solid #000;
+      padding: 8px 18px;
+      border-radius: 6px;
+    }
+
+    .back-btn:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* Center the form vertically in the remaining space */
+    .form-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-form {
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Welcome text at the top of the form */
+    .welcome-text h1 {
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+    }
+
+    .welcome-text p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* Individual input field block */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: bold;
+    }
+
+    input {
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+      width: 100%;
+    }
+
+    input:focus {
+      outline: 2px solid #555;
+    }
+
+    /* Sign In button */
+    .btn-signin {
+      font-size: 1rem;
+      font-weight: bold;
+      padding: 11px;
+      border: none;
+      border-radius: 6px;
+      background-color: #222;
+      color: #fff;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-signin:hover {
+      background-color: #444;
+    }
+
+    /* Sign Up link below the button */
+    .signup-link {
+      font-size: 0.875rem;
+      text-align: center;
+      color: #555;
+    }
+
+    .signup-link a {
+      color: #000;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- ═══════════════════════════════════════════
+         LEFT SIDE — logo + image placeholder
+    ═══════════════════════════════════════════ -->
+    <div class="left">
+
+      <!-- Logo at the top-left -->
+      <a href="index.html" class="logo">
+        <div class="logo-circle"></div>
+        <span class="logo-name">Senior Citizens Hub</span>
+      </a>
+
+      <!-- Image placeholder — replace with <img src="..."> later -->
+      <div class="image-placeholder">
+        Image Placeholder
+      </div>
+
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════
+         RIGHT SIDE — back button + login form
+    ═══════════════════════════════════════════ -->
+    <div class="right">
+
+      <!-- Back to home button — top-right -->
+      <div class="top-bar">
+        <a href="Landingpage.html" class="back-btn">&larr; Back to Home</a>
+      </div>
+
+      <!-- Login form centered in the panel -->
+      <div class="form-wrapper">
+        <div class="login-form">
+
+          <!-- Welcome text -->
+          <div class="welcome-text">
+            <h1>Welcome Back</h1>
+            <p>Please enter your username and password to sign in.</p>
+          </div>
+
+          <!-- Username field -->
+          <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter your username" />
+          </div>
+
+          <!-- Password field -->
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" />
+          </div>
+
+          <!-- Sign In button -->
+          <button class="btn-signin" type="button" onclick="window.location.href='Mainpage.html'">Sign In</button>
+
+          <!-- Sign Up link -->
+          <p class="signup-link">
+            Don't have an account? <a href="signup.html">Sign Up</a>
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

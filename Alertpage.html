@@ -1,0 +1,433 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Senior Citizens Hub – Scam Alert</title>
+  <style>
+ 
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+ 
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+ 
+    /* PAGE LAYOUT: sidebar + main */
+    .page-layout {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      flex: 1;
+    }
+ 
+    /* LEFT SIDEBAR */
+    .sidebar {
+      border-right: 1px solid #ccc;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 0;
+      background-color: #f5f5f5;
+    }
+ 
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      text-decoration: none;
+      color: #222;
+      font-size: 0.875rem;
+      border-left: 3px solid transparent;
+    }
+ 
+    .sidebar-item:hover { background-color: #eee; }
+ 
+    .sidebar-item.active {
+      font-weight: bold;
+      border-left-color: #000;
+      background-color: #e8e8e8;
+    }
+ 
+    .sidebar-icon {
+      width: 18px;
+      height: 18px;
+      border: 1px solid #aaa;
+      border-radius: 3px;
+      background-color: #ddd;
+      flex-shrink: 0;
+    }
+ 
+    .sidebar-spacer { flex: 1; }
+ 
+    .sidebar-divider {
+      border: none;
+      border-top: 1px solid #ccc;
+      margin: 8px 14px;
+    }
+ 
+    /* MAIN CONTENT */
+    .main {
+      padding: 32px 36px;
+      background-color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+ 
+    .page-heading h1 { font-size: 1.5rem; margin-bottom: 6px; }
+    .page-heading p  { font-size: 0.875rem; color: #555; }
+ 
+    /* ALERT BANNER */
+    .alert-banner {
+      border: 1px solid #aaa;
+      border-radius: 8px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+ 
+    .alert-banner-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+ 
+    .alert-icon {
+      width: 22px;
+      height: 22px;
+      border: 2px solid #aaa;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+ 
+    /* Grey line placeholders simulating text */
+    .line-placeholder {
+      height: 10px;
+      background-color: #ddd;
+      border-radius: 4px;
+    }
+    .line-placeholder.w100 { width: 100%; }
+    .line-placeholder.w80  { width: 80%;  }
+    .line-placeholder.w60  { width: 60%;  }
+    .line-placeholder.w40  { width: 40%;  }
+ 
+    .read-more {
+      font-size: 0.8rem;
+      color: #333;
+      text-decoration: underline;
+      cursor: pointer;
+      width: fit-content;
+    }
+ 
+    /* EMAIL COMPARISON — 2 columns */
+    .email-comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+ 
+    .email-card {
+      border: 1px solid #aaa;
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+ 
+    .email-card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+ 
+    .badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      flex-shrink: 0;
+    }
+ 
+    .trusted-tag {
+      font-size: 0.75rem;
+      border: 1px solid #aaa;
+      border-radius: 12px;
+      padding: 3px 12px;
+      width: fit-content;
+    }
+ 
+    .warning-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+ 
+    .warning-list li {
+      font-size: 0.8rem;
+      color: #555;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+ 
+    .warning-list li::before { content: "•"; flex-shrink: 0; }
+ 
+    /* SAFETY TIPS — 3 cards */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+ 
+    .tip-card {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+ 
+    .tip-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-color: #ddd;
+      border: 1px solid #aaa;
+    }
+ 
+    .tip-label { font-size: 0.85rem; font-weight: bold; }
+    .tip-desc  { font-size: 0.78rem; color: #555; line-height: 1.5; }
+ 
+    /* REPORT CTA BANNER */
+    .report-banner {
+      border: 1px solid #aaa;
+      border-radius: 8px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      background-color: #f0f0f0;
+    }
+ 
+    .report-banner p { font-size: 0.9rem; color: #444; }
+ 
+    .btn-report {
+      font-size: 0.875rem;
+      font-weight: bold;
+      padding: 10px 24px;
+      border: 2px solid #222;
+      border-radius: 6px;
+      background-color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      color: #000;
+    }
+ 
+    .btn-report:hover { background-color: #e8e8e8; }
+ 
+    /* FOOTER */
+    footer {
+      border-top: 1px solid #ccc;
+      padding: 14px 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #555;
+      display: flex;
+      justify-content: center;
+    }
+ 
+    footer a { color: #555; text-decoration: none; padding: 0 8px; }
+    footer a:hover { text-decoration: underline; }
+    .footer-sep { color: #aaa; }
+ 
+    /* FLOATING HELP BUTTON */
+    .help-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: #222;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+ 
+  </style>
+</head>
+<body>
+ 
+  <div class="page-layout">
+ 
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+ 
+      <a href="Mainpage.html" class="sidebar-item">
+        <div class="sidebar-icon"></div>
+        Home
+      </a>
+ 
+      <a href="Guidemode.html" class="sidebar-item">
+        <div class="sidebar-icon"></div>
+        Guide Mode
+      </a>
+ 
+      <a href="#" class="sidebar-item active">
+        <div class="sidebar-icon"></div>
+        Scam Alert
+      </a>
+ 
+      <a href="#" class="sidebar-item">
+        <div class="sidebar-icon"></div>
+        Emergency Contacts
+      </a>
+ 
+      <div class="sidebar-spacer"></div>
+      <hr class="sidebar-divider" />
+ 
+      <a href="#" class="sidebar-item">
+        <div class="sidebar-icon"></div>
+        Help &amp; Support
+      </a>
+ 
+      <a href="index.html" class="sidebar-item">
+        <div class="sidebar-icon"></div>
+        Logout
+      </a>
+ 
+    </aside>
+ 
+ 
+    <!-- MAIN CONTENT -->
+    <main class="main">
+ 
+      <!-- Page heading -->
+      <div class="page-heading">
+        <h1>Stay Safe Online</h1>
+        <p>Learn how to spot and avoid common scams.</p>
+      </div>
+ 
+      <!-- Alert Banner -->
+      <div class="alert-banner">
+        <div class="alert-banner-header">
+          <div class="alert-icon">!</div>
+          Urgent: New Text Scam Alert
+        </div>
+        <div class="line-placeholder w100"></div>
+        <div class="line-placeholder w80"></div>
+        <span class="read-more">Read More</span>
+      </div>
+ 
+      <!-- Real vs Fake Email (left / right split) -->
+      <div class="email-comparison">
+ 
+        <!-- LEFT: Real Email -->
+        <div class="email-card">
+          <div class="email-card-header">
+            <div class="badge">&#10003;</div>
+            Real Email
+          </div>
+          <div class="line-placeholder w100"></div>
+          <div class="line-placeholder w80"></div>
+          <div class="line-placeholder w60"></div>
+          <div class="line-placeholder w80"></div>
+          <div class="line-placeholder w40"></div>
+          <span class="trusted-tag">Trusted</span>
+        </div>
+ 
+        <!-- RIGHT: Fake / Scam Email -->
+        <div class="email-card">
+          <div class="email-card-header">
+            <div class="badge">&#10005;</div>
+            Fake/Scam Email
+          </div>
+          <div class="line-placeholder w100"></div>
+          <div class="line-placeholder w80"></div>
+          <div class="line-placeholder w60"></div>
+          <ul class="warning-list">
+            <li>Suspicious link</li>
+            <li>Urgent request for personal info</li>
+            <li>Poor grammar or spelling</li>
+            <li>Unknown sender address</li>
+          </ul>
+        </div>
+ 
+      </div>
+ 
+      <!-- Safety Tips — 3 icon cards -->
+      <div class="tips-grid">
+ 
+        <div class="tip-card">
+          <div class="tip-icon"></div>
+          <span class="tip-label">Strong Passwords</span>
+          <p class="tip-desc">Use a mix of letters, numbers, and symbols. Never reuse passwords.</p>
+        </div>
+ 
+        <div class="tip-card">
+          <div class="tip-icon"></div>
+          <span class="tip-label">Verify Identity</span>
+          <p class="tip-desc">Always confirm who is contacting you before sharing any information.</p>
+        </div>
+ 
+        <div class="tip-card">
+          <div class="tip-icon"></div>
+          <span class="tip-label">Secure Websites</span>
+          <p class="tip-desc">Look for "https://" and a padlock icon before entering any details.</p>
+        </div>
+ 
+      </div>
+ 
+      <!-- Report a Scam CTA -->
+      <div class="report-banner">
+        <p>Think you've been scammed?</p>
+        <a href="#" class="btn-report">Report a Scam Now</a>
+      </div>
+ 
+    </main>
+ 
+  </div>
+ 
+ 
+  <!-- FOOTER -->
+  <footer>
+    <a href="#">Terms of Use</a>
+    <span class="footer-sep">|</span>
+    <a href="#">Privacy Policy</a>
+    <span class="footer-sep">|</span>
+    <a href="#">Help Center</a>
+  </footer>
+ 
+  <!-- Floating help button -->
+  <button class="help-btn" title="Help">?</button>
+ 
+</body>
+</html>
